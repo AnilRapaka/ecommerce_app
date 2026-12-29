@@ -11,4 +11,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  resources :users, only: [ :create, :destroy, :index ] do
+    collection do
+      post :login
+    end
+  end
 end
