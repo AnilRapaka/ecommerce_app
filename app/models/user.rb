@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  has_one :seller_profile, dependent: :destroy
   has_secure_password
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP, message: "must be a valid email address" }
